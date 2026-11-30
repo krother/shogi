@@ -17,6 +17,7 @@ then visit localhost:3000 in your browser
 
 For a command line interface simply execute shogi.py.
 """
+<<<<<<< HEAD
 
 MOVE_CHARS = "abcdefghijkl"
 
@@ -37,6 +38,25 @@ Move = tuple[tuple[int, int], tuple[int, int]]
 
 
 def draw(field: Field):
+=======
+from tabnanny import check
+
+
+MOVE_CHARS = "abcdefghijkl"
+EMPTY = "", None
+
+ALLOWED_MOVES = {
+    "lion": [(1, 1), (-1, 1), (1, -1), (-1, -1), 
+                (0, 1), (1, 0), (-1, 0), (0, -1)],
+    "elephant": [(1, 1), (-1, 1), (1, -1), (-1, -1)],
+    "giraffe": [(0, 1), (1, 0), (-1, 0), (0, -1)],
+    "chick": [(0, 1)],
+    "chicken": [(-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1), (0, -1)]
+}
+
+
+def draw(field):
+>>>>>>> e0c192d (security fix)
     """prints the playing field"""
     chars = iter(MOVE_CHARS)
     for row in field:
@@ -54,7 +74,19 @@ def draw(field: Field):
     print("-" * 39)
 
 
+<<<<<<< HEAD
 def enter_move(player: Player):
+=======
+def char_to_coordinates(char: str) -> tuple[int, int]:
+    # convert move to coordinates
+    idx = MOVE_CHARS.index(char)
+    x = idx % 3
+    y = idx // 3
+    return x, y
+
+
+def enter_move(player):
+>>>>>>> e0c192d (security fix)
     """asks current player to enter the start and end square of a move"""
     print("top players turn" if player == 1 else "BOTTOM players turn")
 
@@ -62,6 +94,7 @@ def enter_move(player: Player):
     move_from = input("move from: ")
     move_to = input("move to: ")
 
+<<<<<<< HEAD
     # convert move to coordinates
     move_from_idx = MOVE_CHARS.index(move_from)
     start_x = move_from_idx % 3
@@ -76,19 +109,43 @@ def enter_move(player: Player):
 
 def execute_move(field: Field, player: Player, move: Move) -> tuple[Field, Player, str|None]:
     winner: str|None = None
+=======
+    start = char_to_coordinates(move_from)
+    end = char_to_coordinates(move_to)
+    return start, end
+
+
+def check_row_for_lion(field) -> str|None:
+    """check if lion reached opposite row"""
+    for row_idx, player, winner in [(0, -1, "bottom"), (-1, 1, "top")]:
+        row = field[row_idx]
+        for piece, direction in row:
+            if piece == "lion" and direction == player:
+                return winner
+
+
+def execute_move(field, player, move):
+    winner = None
+>>>>>>> e0c192d (security fix)
 
     (start_x, start_y), (end_x, end_y) = move
 
     # check if piece belongs to player
+<<<<<<< HEAD
     valid: bool = False
     if field[start_y][start_x][1] == player:
         player = cast(int, player)
+=======
+    valid = False
+    if field[start_y][start_x][1] == player:
+>>>>>>> e0c192d (security fix)
         # check if the target is empty or opponent
         if field[end_y][end_x][1] is None or field[end_y][end_x][1] == -player:
             # check if move is valid
             dx = end_x - start_x
             dy = (end_y - start_y) * player  # reverse direction
             piece = field[start_y][start_x][0]
+<<<<<<< HEAD
             if piece == "lion":
                 # moves in all directions
                 if abs(dx) == 1 or abs(dy) == 1:
@@ -109,6 +166,10 @@ def execute_move(field: Field, player: Player, move: Move) -> tuple[Field, Playe
                 # moves everywhere but diagonally backwards
                 if (dx, dy) in [LEFT, RIGHT, FORWARD, FWD_LEFT, FWD_RIGHT, BACK]:
                     valid = True
+=======
+            if (dx, dy) in ALLOWED_MOVES[piece]:
+                valid = True
+>>>>>>> e0c192d (security fix)
         
     # apply valid move
     if valid:
@@ -120,6 +181,7 @@ def execute_move(field: Field, player: Player, move: Move) -> tuple[Field, Playe
 
         # move piece
         field[end_y][end_x] = field[start_y][start_x]
+<<<<<<< HEAD
         field[start_y][start_x] = "", None
 
         # upgrade chick -> chicken when it reaches last row
@@ -129,11 +191,21 @@ def execute_move(field: Field, player: Player, move: Move) -> tuple[Field, Playe
 
         # next players turn
         player = cast(int, player)
+=======
+        field[start_y][start_x] = EMPTY
+
+        # upgrade chick -> chicken when it reaches last row
+        if field[end_y][end_x][0] == "chick" and end_y in (0, 3):
+            field[end_y][end_x] = ("chicken", player)
+
+        # next players turn
+>>>>>>> e0c192d (security fix)
         player *= -1
 
     else:
         print("\ninvalid move!\n")
 
+<<<<<<< HEAD
     # check if lion reached opposite row
     top_row = field[0]
     for piece, direction in top_row:
@@ -144,14 +216,24 @@ def execute_move(field: Field, player: Player, move: Move) -> tuple[Field, Playe
         if piece == "lion" and direction == 1:
             winner = "top"
     
+=======
+    winner = winner or check_row_for_lion(field)    
+>>>>>>> e0c192d (security fix)
     return field, player, winner
 
 def start_game():
     """creates the playing field"""
+<<<<<<< HEAD
     field: Field = [
         [("giraffe", 1), ("lion", 1), ("elephant", 1)],
         [("", None), ("chick", 1), ("", None)],
         [("", None), ("chick", -1), ("", None)],
+=======
+    field = [
+        [("giraffe", 1), ("lion", 1), ("elephant", 1)],
+        [EMPTY, ("chick", 1), EMPTY],
+        [EMPTY, ("chick", -1), EMPTY],
+>>>>>>> e0c192d (security fix)
         [("elephant", -1), ("lion", -1), ("giraffe", -1)],
     ]
     player = 1

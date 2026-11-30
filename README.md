@@ -31,9 +31,9 @@ The program consists of
 
 First, open a terminal in any of the three folders (``debugging/`` , ``type_annotations/`` or ``refactoring``).
 
-Install and start the server with ``uv`` from a terminal:
+Folllow the instructions on [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/) to install uv.
+Then install and start the server with ``uv`` from a terminal:
 
-    pip install uv
     uv sync
     uv run fastapi run --reload app.py
 

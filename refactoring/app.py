@@ -20,6 +20,10 @@ from uuid import uuid4
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+<<<<<<< HEAD
+=======
+from pprint import pprint
+>>>>>>> e0c192d (security fix)
 
 from shogi import execute_move, start_game
 
@@ -73,6 +77,10 @@ def make_move(game_id: str, move: Move):
     coords = ((move.from_x, move.from_y), (move.to_x, move.to_y))
 
     field, player, winner = execute_move(field, player, coords)
+<<<<<<< HEAD
+=======
+    pprint(field)
+>>>>>>> e0c192d (security fix)
     games[game_id] = (field, player, winner)
     return game_state(game_id)
 

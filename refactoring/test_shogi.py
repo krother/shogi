@@ -23,6 +23,7 @@ def test_move_lion():
     assert player == -1
 
 
+<<<<<<< HEAD
 def test_move_elephant():
     field, player = start_game()
 
@@ -49,13 +50,19 @@ def test_move_giraffe():
     assert player == -1
 
 
+=======
+>>>>>>> e0c192d (security fix)
 def test_move_chick():
     """chicken moves"""
     field, player = start_game()
 
     move = (1, 1), (1, 2)
     assert field[1][1] == ("chick", 1)
+<<<<<<< HEAD
     field, player, _ = execute_move(field, player, move)
+=======
+    field, player, winner = execute_move(field, player, move)
+>>>>>>> e0c192d (security fix)
     assert field[1][1] == ("", None)
     assert field[2][1] == ("chick", 1)
     assert player == -1
@@ -66,7 +73,11 @@ def test_eat_chick():
     field, player = start_game()
 
     move = (1, 1), (1, 2)
+<<<<<<< HEAD
     field, player, _ = execute_move(field, player, move)
+=======
+    field, player, winner = execute_move(field, player, move)
+>>>>>>> e0c192d (security fix)
 
     assert field[2][1] == ("chick", 1)
     assert player == -1
@@ -109,6 +120,7 @@ def test_lion_reaches_bottom():
         field, player, winner = execute_move(field, player, move)
 
     assert winner == "top"
+<<<<<<< HEAD
 
 
 def test_convert_chick():
@@ -122,3 +134,5 @@ def test_convert_chick():
         field, player, winner = execute_move(field, player, move)
 
     assert field[3][1] == ("chicken", 1)
+=======
+>>>>>>> e0c192d (security fix)

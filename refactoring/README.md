@@ -22,10 +22,10 @@ You will practise refactoring by:
 
 ## How to get started
 
-Download or clone the repository. 
-Install and start the code in `debugging/` with ``uv`` from a terminal:
+Download or clone the repository.
+Folllow the instructions on [https://docs.astral.sh/uv/getting-started/installation/](https://docs.astral.sh/uv/getting-started/installation/) to install uv.
+Then install and start the code in `debugging/` with ``uv`` from a terminal:
 
-    pip install uv
     uv sync
     uv run fastapi run --reload app.py
 
